@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Edit Incident #{{ incident.id }} — SecureTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <div class="breadcrumb">
+      <a href="{{ url_for('dashboard') }}" class="breadcrumb-link">Dashboard</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <a href="{{ url_for('incident_detail', incident_id=incident.id) }}" class="breadcrumb-link">Incident #{{ incident.id }}</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Edit</span>
+    </div>
+    <h1 class="page-title">Edit Incident</h1>
+    <p class="page-subtitle">Incident #{{ incident.id }}</p>
+  </div>
+  <a href="{{ url_for('incident_detail', incident_id=incident.id) }}" class="btn btn-ghost">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Cancel
+  </a>
+</div>
+
+<div class="form-card">
+  <form method="POST" action="{{ url_for('edit_incident', incident_id=incident.id) }}" novalidate>
+
+    <div class="form-group">
+      <label for="title" class="form-label">
+        Incident Title <span class="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        class="form-input"
+        placeholder="e.g. Unauthorized API Access Attempt"
+        value="{{ incident.title }}"
+        required
+        maxlength="255"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description" class="form-label">
+        Description <span class="required">*</span>
+      </label>
+      <textarea
+        id="description"
+        name="description"
+        class="form-input form-textarea"
+        placeholder="Describe the incident in detail..."
+        required
+        rows="6"
+      >{{ incident.description }}</textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="severity" class="form-label">
+          Severity <span class="required">*</span>
+        </label>
+        <select id="severity" name="severity" class="form-input form-select" required>
+          {% for s in severity_choices %}
+            <option value="{{ s }}" {% if incident.severity == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="status" class="form-label">
+          Status <span class="required">*</span>
+        </label>
+        <select id="status" name="status" class="form-input form-select" required>
+          {% for s in status_choices %}
+            <option value="{{ s }}" {% if incident.status == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="source" class="form-label">
+          Source <span class="required">*</span>
+        </label>
+        <select id="source" name="source" class="form-input form-select" required>
+          {% for s in source_choices %}
+            <option value="{{ s }}" {% if incident.source == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="{{ url_for('incident_detail', incident_id=incident.id) }}" class="btn btn-ghost">Cancel</a>
+      <button type="submit" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v14a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save Changes
+      </button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

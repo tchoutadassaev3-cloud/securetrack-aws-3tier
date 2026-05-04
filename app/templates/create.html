@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}New Incident — SecureTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Create Incident</h1>
+    <p class="page-subtitle">Log a new security incident for tracking</p>
+  </div>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Back to Dashboard
+  </a>
+</div>
+
+<div class="form-card">
+  <form method="POST" action="{{ url_for('create_incident') }}" novalidate>
+
+    <div class="form-group">
+      <label for="title" class="form-label">
+        Incident Title <span class="required">*</span>
+      </label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        class="form-input"
+        placeholder="e.g. Unauthorized API Access Attempt"
+        value="{{ form_data.get('title', '') }}"
+        required
+        maxlength="255"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description" class="form-label">
+        Description <span class="required">*</span>
+      </label>
+      <textarea
+        id="description"
+        name="description"
+        class="form-input form-textarea"
+        placeholder="Describe the incident in detail — what happened, when, affected systems, indicators of compromise..."
+        required
+        rows="6"
+      >{{ form_data.get('description', '') }}</textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="severity" class="form-label">
+          Severity <span class="required">*</span>
+        </label>
+        <select id="severity" name="severity" class="form-input form-select" required>
+          <option value="" disabled {% if not form_data.get('severity') %}selected{% endif %}>Select severity</option>
+          {% for s in severity_choices %}
+            <option value="{{ s }}" {% if form_data.get('severity') == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="status" class="form-label">
+          Status <span class="required">*</span>
+        </label>
+        <select id="status" name="status" class="form-input form-select" required>
+          <option value="" disabled {% if not form_data.get('status') %}selected{% endif %}>Select status</option>
+          {% for s in status_choices %}
+            <option value="{{ s }}" {% if form_data.get('status') == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="source" class="form-label">
+          Source <span class="required">*</span>
+        </label>
+        <select id="source" name="source" class="form-input form-select" required>
+          <option value="" disabled {% if not form_data.get('source') %}selected{% endif %}>Select source</option>
+          {% for s in source_choices %}
+            <option value="{{ s }}" {% if form_data.get('source') == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">Cancel</a>
+      <button type="submit" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Create Incident
+      </button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}
