@@ -13852,8 +13852,8 @@ I particularly enjoy solving complex infrastructure challenges, automating repet
 
 | Degree | Institution |
 | --- | --- |
-| Master of Science in Information Technology | University of the People — USA |
-| Bachelor of Science in Computer Science | University of Yaoundé I — Cameroon |
+| Master of Science in Information Technology | University of the People - USA |
+| Bachelor of Science in Computer Science | University of Yaounde I - Cameroon |
 
 - Master's Degree completed in January 2026.
 - Final Master's CGPA: **3.95 / 4.00**
