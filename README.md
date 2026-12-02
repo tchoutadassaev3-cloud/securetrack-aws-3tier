@@ -13833,3 +13833,198 @@ SecureTrack reflects my commitment to building cloud infrastructure that is not 
 
 ---
 
+
+# 👨‍💻 Author & Contact
+
+## Dassaev Tchouta Diepa
+
+**Cloud Architect | AWS Cloud Engineer | DevOps Engineer**
+
+Passionate about designing, deploying, securing, and automating scalable cloud infrastructure, I am an IT professional with over eight years of experience across IT Support, Systems Administration, Cloud Engineering, and Cloud Architecture.
+
+My professional interests focus on building secure, resilient, scalable, and cost-efficient infrastructure solutions through modern cloud technologies, Infrastructure as Code, DevOps practices, and continuous improvement.
+
+I particularly enjoy solving complex infrastructure challenges, automating repetitive operational processes, and transforming architectural requirements into practical technical solutions.
+
+---
+
+## 🎓 Education
+
+| Degree | Institution |
+| --- | --- |
+| Master of Science in Information Technology | University of the People — USA |
+| Bachelor of Science in Computer Science | University of Yaoundé I — Cameroon |
+
+- Master's Degree completed in January 2026.
+- Final Master's CGPA: **3.95 / 4.00**
+
+My academic background combines analytical reasoning, scientific problem-solving, information technology, and practical infrastructure engineering.
+
+---
+
+## 💼 Professional Areas of Expertise
+
+### Cloud Computing & Architecture
+
+- Amazon Web Services (AWS)
+- Cloud Solutions Architecture
+- Cloud Infrastructure Engineering
+- Multi-AZ Architecture
+- High Availability and Fault Tolerance
+- Cloud Networking
+- Cloud Security
+- Infrastructure Scalability
+- Cloud Cost Optimization
+
+### DevOps & Infrastructure Automation
+
+- Terraform
+- AWS CloudFormation
+- Docker
+- Kubernetes
+- Amazon ECS and EKS
+- GitHub Actions
+- Jenkins
+- CI/CD Pipelines
+- Infrastructure as Code
+- Python
+- Bash
+- PowerShell
+- Git and GitHub
+
+### Systems & Network Administration
+
+- Linux Server Administration
+- Windows Server Administration
+- Active Directory
+- Microsoft Entra ID
+- Microsoft 365
+- VMware
+- Hyper-V
+- TCP/IP Networking
+- DNS and DHCP
+- VPN and Firewall Technologies
+- Backup and Disaster Recovery
+
+### Security & Cloud Operations
+
+- AWS Identity and Access Management
+- AWS Secrets Manager
+- AWS Systems Manager
+- Infrastructure Security
+- DevSecOps
+- Amazon CloudWatch
+- Infrastructure Monitoring
+- Incident Management
+- Infrastructure Troubleshooting
+- FinOps and Resource Lifecycle Management
+
+---
+
+## 🌍 Languages
+
+| Language | Proficiency |
+| --- | --- |
+| French | Native |
+| English | Fluent |
+
+---
+
+## 🎯 Professional Interests
+
+I am particularly interested in opportunities involving:
+
+- Cloud Architecture.
+- AWS Cloud Engineering.
+- DevOps Engineering.
+- DevSecOps Engineering.
+- Cloud Infrastructure Automation.
+- Platform Engineering.
+- Cloud Security.
+- Site Reliability Engineering.
+- Cloud Infrastructure and Operations.
+
+I welcome opportunities to collaborate on challenging infrastructure projects, contribute to innovative engineering teams, and develop reliable cloud solutions that deliver meaningful business value.
+
+---
+
+## 📫 Connect With Me
+
+- **GitHub:** [github.com/tchoutadassaev3-cloud](https://github.com/tchoutadassaev3-cloud)
+- **LinkedIn:** [Connect with me on LinkedIn](www.linkedin.com/in/dassaev-tchouta)
+- **Email:** YOUR_PROFESSIONAL_EMAIL
+- **Location:** Yaoundé, Cameroon
+- **Availability:** Open to international professional opportunities, remote collaboration, and relocation.
+
+---
+
+## 📂 Explore My Cloud Engineering Portfolio
+
+### SecureTrack — AWS 3-Tier Architecture
+
+A comprehensive AWS infrastructure implementation demonstrating cloud architecture, network segmentation, private application deployment, security, managed database connectivity, Load Balancing, Auto Scaling, monitoring, and cloud financial management.
+
+[Explore SecureTrack Repository](https://github.com/tchoutadassaev3-cloud/securetrack-aws-3tier)
+
+### End-to-End AWS Static Website Deployment
+
+An AWS static website infrastructure project demonstrating cloud storage, content delivery, custom domain integration, and secure web application delivery.
+
+Technologies include Amazon S3, Amazon CloudFront, AWS Certificate Manager, and DNS configuration.
+
+[Explore My GitHub Projects](https://github.com/tchoutadassaev3-cloud?tab=repositories)
+
+---
+
+## 🤝 Open to Collaboration
+
+I am always interested in exchanging technical knowledge, collaborating on cloud infrastructure projects, exploring new technologies, and contributing to engineering initiatives involving AWS, Infrastructure as Code, DevOps, DevSecOps, and cloud-native architectures.
+
+If you are a recruiter, engineering manager, cloud professional, or developer interested in discussing professional opportunities or technical collaboration, feel free to connect with me.
+
+---
+
+## ⭐ Support This Project
+
+If you find SecureTrack useful or appreciate the technical documentation:
+
+- Give this repository a star.
+- Explore the architecture and implementation documentation.
+- Share constructive technical feedback.
+- Connect with me on GitHub or LinkedIn.
+- Follow the future evolution of SecureTrack.
+
+Continuous learning, practical experimentation, and knowledge sharing are fundamental to my engineering philosophy.
+
+---
+
+<div align="center">
+
+# SecureTrack
+
+### AWS 3-Tier Architecture
+
+**Secure • Resilient • Scalable • Observable • Cost-Conscious**
+
+Designed, implemented, validated, and documented by
+
+**Dassaev Tchouta Diepa**
+
+*Cloud Architect | AWS Cloud Engineer | DevOps Engineer*
+
+[![GitHub](https://img.shields.io/badge/GitHub-Follow%20Me-181717?style=for-the-badge&logo=github)](https://github.com/tchoutadassaev3-cloud)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect%20With%20Me-0077B5?style=for-the-badge&logo=linkedin)](YOUR_LINKEDIN_URL)
+
+[![AWS](https://img.shields.io/badge/AWS-Cloud%20Architecture-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/)
+
+---
+
+**Design with purpose. Build with security. Automate with confidence. Engineer for resilience.**
+
+*Thank you for exploring SecureTrack.*
+
+© 2026 Dassaev Tchouta Diepa.
+
+</div>
+
