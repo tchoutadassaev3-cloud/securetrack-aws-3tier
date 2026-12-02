@@ -6961,7 +6961,7 @@ The SecureTrack AMI and Launch Template establish an important foundation for th
 
 ---
 
-## ✅ Phase 6 — Auto Scaling Outcomes
+## ✅ Phase 6 - Auto Scaling Outcomes
 
 At the end of this phase, I had successfully transformed the initial single-instance SecureTrack compute infrastructure into a distributed and standardized application environment.
 
@@ -7072,3 +7072,1532 @@ This marks the transition from infrastructure deployment and scalability impleme
 
 ---
 
+
+# Phase 7 - Monitoring & Cost Management: From Infrastructure Deployment to Operational Excellence
+
+## 📊 Phase 7 Overview
+
+After successfully designing, securing, deploying, and scaling the SecureTrack AWS 3-tier infrastructure, the final technical challenge was to establish visibility into its operational behavior and financial impact.
+
+At this stage, the infrastructure consisted of multiple interconnected AWS services supporting networking, security, application execution, database connectivity, load balancing, and automated compute capacity management.
+
+The application infrastructure had successfully reached several important milestones:
+
+- Functional application deployment on private EC2 instances.
+- Secure infrastructure administration through AWS Systems Manager.
+- Successful PostgreSQL connectivity.
+- Public application delivery through an Application Load Balancer.
+- Successful recovery from initial application health check failures.
+- Multi-AZ application instance provisioning.
+- An operational EC2 Auto Scaling Group.
+- Three healthy application targets and zero unhealthy targets at validation.
+
+However, successfully deploying cloud infrastructure does not complete the responsibilities of a Cloud or DevOps Engineer.
+
+Infrastructure must also be monitored, maintained, evaluated, and financially controlled throughout its lifecycle.
+
+I therefore focused the final phase of SecureTrack on two complementary operational areas:
+
+- Infrastructure and application delivery monitoring using Amazon CloudWatch.
+- Cloud financial management using AWS Cost Management and Cost Anomaly Detection.
+
+This phase allowed me to understand not only whether the infrastructure was functioning, but also how it was consuming resources and generating cloud expenditure.
+
+It represents the transition from infrastructure engineering to cloud operations, observability, and financial accountability.
+
+---
+
+## 🎯 Phase 7 Objectives
+
+The main objectives of this phase were:
+
+- Explore Amazon CloudWatch infrastructure monitoring capabilities.
+- Monitor EC2 CPU utilization.
+- Observe application request activity.
+- Analyze Application Load Balancer performance metrics.
+- Monitor successful HTTP responses.
+- Understand the relationship between infrastructure health and application behavior.
+- Identify potential performance bottlenecks.
+- Explore AWS Cost Anomaly Detection.
+- Identify unexpected cloud expenditure.
+- Analyze the financial impact of individual AWS services.
+- Understand persistent infrastructure costs.
+- Evaluate resource lifecycle management.
+- Establish an infrastructure cleanup strategy.
+- Identify future monitoring and cost optimization opportunities.
+- Establish a foundation for production-oriented cloud operations.
+
+---
+
+## 🏗️ Monitoring and Cost Management Architecture
+
+The SecureTrack operational monitoring architecture relies on multiple AWS services that provide visibility into different areas of the infrastructure.
+
+| Operational Area | AWS Service | Responsibility |
+| --- | --- | --- |
+| Compute Monitoring | Amazon CloudWatch | Monitor EC2 resource utilization |
+| Application Delivery Monitoring | Amazon CloudWatch | Monitor Load Balancer traffic and responses |
+| Application Health | ALB Target Group | Evaluate registered application target health |
+| Compute Capacity | EC2 Auto Scaling | Maintain configured application instance capacity |
+| Database Monitoring | Amazon RDS / CloudWatch | Provide database performance metrics |
+| Financial Visibility | AWS Cost Management | Analyze AWS resource expenditure |
+| Unexpected Expenditure | AWS Cost Anomaly Detection | Identify unusual spending patterns |
+| Resource Lifecycle | AWS Management Console | Review and manage provisioned infrastructure |
+
+During this phase, I focused directly on EC2 and Application Load Balancer metrics, together with AWS cost anomaly analysis.
+
+The other monitoring capabilities provide additional opportunities for expanding operational visibility.
+
+---
+
+### Operational Monitoring Architecture
+
+```text
+                  SecureTrack Infrastructure
+                             |
+          +------------------+------------------+
+          |                  |                  |
+          v                  v                  v
+   Application ALB       EC2 Instances      Amazon RDS
+          |                  |                  |
+          |                  |                  |
+          +------------------+------------------+
+                             |
+                             v
+                     Amazon CloudWatch
+                             |
+          +------------------+------------------+
+          |                  |                  |
+          v                  v                  v
+    Infrastructure       Application       Performance
+       Metrics              Metrics          Analysis
+
+
+               AWS Resource Consumption
+                             |
+                             v
+                    AWS Cost Management
+                             |
+                             v
+                   Cost Anomaly Detection
+                             |
+                             v
+                    Financial Analysis
+                             |
+                             v
+                  Resource Optimization
+```
+
+This architecture illustrates the complementary roles of operational monitoring and financial monitoring.
+
+CloudWatch provides technical visibility, while AWS Cost Management provides financial visibility.
+
+Together, these capabilities support informed infrastructure management decisions.
+
+---
+
+## 1️⃣ Step 1 - Introducing Amazon CloudWatch
+
+### Moving Beyond Infrastructure Provisioning
+
+Throughout the previous implementation phases, I validated individual AWS resources using their respective management interfaces.
+
+For example:
+
+- EC2 instance status checks confirmed infrastructure health.
+- Target Group health checks confirmed application endpoint availability.
+- Auto Scaling Group status confirmed that the desired capacity had been reached.
+- Amazon RDS reported database availability.
+- Flask application logs confirmed successful HTTP responses.
+
+Although these indicators were useful during deployment, operational infrastructure management requires additional visibility over time.
+
+Amazon CloudWatch provides monitoring capabilities that allow infrastructure operators to observe resource utilization, application delivery behavior, and operational trends.
+
+Rather than relying exclusively on individual resource status indicators, I introduced CloudWatch metrics analysis into the SecureTrack operational workflow.
+
+---
+
+### Why Amazon CloudWatch?
+
+Amazon CloudWatch provides a centralized monitoring foundation for AWS infrastructure.
+
+Its capabilities include:
+
+- Infrastructure performance metrics.
+- Application delivery metrics.
+- Resource utilization monitoring.
+- Log collection and analysis.
+- Custom application metrics.
+- Metric-based alarms.
+- Operational dashboards.
+- Integration with automated infrastructure actions.
+- Historical performance analysis.
+
+During the SecureTrack implementation, I focused on exploring and analyzing the native metrics published by Amazon EC2 and Elastic Load Balancing.
+
+These metrics provided direct visibility into compute utilization and application delivery behavior.
+
+More advanced logging, alerting, and dashboard automation capabilities represent future enhancements to the monitoring architecture.
+
+---
+
+### Monitoring vs. Infrastructure Health Checks
+
+An important distinction is that infrastructure health checks and performance monitoring provide different types of operational information.
+
+| Capability | Health Checks | CloudWatch Metrics |
+| --- | --- | --- |
+| Primary Purpose | Determine Resource or Target Health | Analyze Operational Behavior |
+| Resource Availability | Yes | Through Relevant Metrics |
+| CPU Utilization | No | Yes |
+| Application Request Activity | Limited | Yes |
+| Historical Performance Analysis | Limited | Yes |
+| Application Response Time | Not Directly Exposed as a Target Health Trend | Yes |
+| Threshold-Based Alerting | Service-Specific | Supported Through Alarms |
+| Capacity Planning | Limited | Supported Through Metric Analysis |
+
+Health checks help determine whether infrastructure resources or application targets are functioning according to their configured health requirements.
+
+CloudWatch metrics provide additional information about how those resources behave over time.
+
+Both mechanisms are important for effective cloud operations.
+
+---
+
+## 2️⃣ Step 2 - Monitoring EC2 CPU Utilization
+
+### Understanding Compute Resource Consumption
+
+The initial SecureTrack application was deployed on a `t3.micro` EC2 instance.
+
+Additional instances using the same instance type were subsequently introduced through the Auto Scaling Group.
+
+Although the application infrastructure was functioning successfully, I needed to understand whether the selected compute resources were experiencing significant processing demand.
+
+To investigate this, I explored the EC2 CPU utilization metric available in Amazon CloudWatch.
+
+The selected metric was:
+
+`CPUUtilization`
+
+This metric represents the percentage of allocated EC2 CPU capacity currently being used.
+
+---
+
+### EC2 CPU Utilization Monitoring
+
+![SecureTrack EC2 CPU Utilization Monitoring Using Amazon CloudWatch](./screenshots/phase7-monitoring/cloudwatch-cpu.png)
+
+The CloudWatch screenshot documents CPU utilization for the original SecureTrack EC2 application instance.
+
+The graph provides visibility into compute resource utilization over a selected three-hour monitoring window.
+
+The captured data shows a relatively low level of CPU activity, with a brief increase followed by lower utilization levels.
+
+---
+
+### Observed CPU Utilization
+
+| Parameter | Observed Configuration or Result |
+| --- | --- |
+| Monitoring Service | Amazon CloudWatch |
+| AWS Resource | Amazon EC2 |
+| Monitored Instance | securetrack-ec2 |
+| Instance Type | t3.micro |
+| Metric Namespace | AWS/EC2 |
+| Selected Metric | CPUUtilization |
+| Measurement Unit | Percent |
+| Selected Monitoring Window | 3 Hours |
+| Graph Time Zone | UTC |
+| Approximate Highest Visible CPU Utilization | 1.79% |
+| General CPU Behavior | Low Utilization During Observation |
+| Associated Alarm | None Shown |
+
+The highest visible CPU utilization during the captured observation period was approximately 1.79%.
+
+Most subsequent observations remained below 1%.
+
+These results indicate that the monitored instance experienced relatively limited CPU demand during the demonstration period.
+
+They do not represent a large-scale workload test or a comprehensive performance benchmark.
+
+---
+
+### Interpreting CPU Utilization
+
+CPU utilization provides an important starting point for understanding compute resource consumption.
+
+However, CPU usage alone does not determine whether an application infrastructure is correctly sized.
+
+Additional factors must also be considered:
+
+- Application request volume.
+- Memory consumption.
+- Network utilization.
+- Disk performance.
+- Database connection activity.
+- Application response times.
+- Concurrent user activity.
+- Workload variability.
+- CPU credit consumption for burstable instances.
+
+For SecureTrack, the observed CPU utilization indicated that the original application instance was not experiencing significant CPU saturation during the monitoring period.
+
+This was consistent with the limited demonstration workload.
+
+The result also reinforced the importance of selecting infrastructure capacity according to measured application requirements rather than relying exclusively on theoretical assumptions.
+
+---
+
+### Understanding Burstable EC2 Instances
+
+The SecureTrack infrastructure uses the `t3.micro` instance type.
+
+T3 instances are burstable general-purpose instances designed to provide a baseline level of CPU performance with the ability to temporarily increase CPU utilization when required.
+
+Because these instances use a CPU credit model, a more comprehensive monitoring strategy should also consider:
+
+| CloudWatch Metric | Operational Purpose |
+| --- | --- |
+| CPUUtilization | Monitor CPU Activity |
+| CPUCreditBalance | Monitor Available CPU Credits |
+| CPUCreditUsage | Analyze CPU Credit Consumption |
+| CPUSurplusCreditBalance | Monitor Surplus Credits Where Applicable |
+| CPUSurplusCreditsCharged | Identify Additional CPU Credit Charges Where Applicable |
+
+These additional metrics are particularly useful when burstable instances experience sustained processing demand.
+
+The initial SecureTrack monitoring focused on CPU utilization, while CPU credit analysis represents an opportunity for expanded infrastructure monitoring.
+
+---
+
+### Compute Monitoring and Capacity Planning
+
+Monitoring compute utilization provides a foundation for future capacity planning.
+
+For example:
+
+- Persistently high CPU utilization may indicate insufficient compute capacity.
+- Low CPU utilization combined with low memory consumption may indicate opportunities for rightsizing.
+- Increasing CPU utilization combined with increasing application response times may indicate a developing performance bottleneck.
+- Low CPU utilization combined with slow application responses may suggest that another infrastructure dependency requires investigation.
+
+The objective is not simply to minimize resource utilization.
+
+The objective is to maintain sufficient infrastructure capacity while balancing application performance, availability requirements, and operational expenditure.
+
+---
+
+## 3️⃣ Step 3 - Monitoring Application Load Balancer Metrics
+
+### Understanding Application Delivery Behavior
+
+During Phase 5, I successfully deployed an Application Load Balancer and resolved the initial application health check failures.
+
+During Phase 6, additional application instances were introduced through EC2 Auto Scaling.
+
+Although the final Target Group reported three healthy application targets, this result provided only a point-in-time view of target health.
+
+I also wanted to observe how the Application Load Balancer was processing application requests.
+
+To achieve this, I explored the native Application Load Balancer metrics available in Amazon CloudWatch.
+
+The monitored Load Balancer was:
+
+`securetrack-alb`
+
+---
+
+### Application Load Balancer Monitoring
+
+![SecureTrack Application Load Balancer Metrics Monitoring Using Amazon CloudWatch](./screenshots/phase7-monitoring/cloudwatch-alb.png)
+
+The CloudWatch screenshot documents the monitoring of three Application Load Balancer metrics.
+
+These metrics provide visibility into application request activity, target response time, and successful application responses.
+
+---
+
+### Selected Application Load Balancer Metrics
+
+| Metric | Namespace | Operational Purpose |
+| --- | --- | --- |
+| RequestCount | AWS/ApplicationELB | Monitor Application Request Activity |
+| TargetResponseTime | AWS/ApplicationELB | Analyze Target Response Performance |
+| HTTPCode_Target_2XX_Count | AWS/ApplicationELB | Monitor Successful HTTP Responses |
+
+The selected metrics provide complementary views of application delivery behavior.
+
+Rather than evaluating infrastructure performance using a single indicator, I analyzed request activity, response behavior, and successful HTTP communication together.
+
+---
+
+## 4️⃣ Step 4 - Application Request Monitoring
+
+### Understanding RequestCount
+
+The first Application Load Balancer metric selected during this phase was:
+
+`RequestCount`
+
+This metric tracks requests for which the Application Load Balancer was able to select a target.
+
+Monitoring request activity helps infrastructure operators understand workload behavior and changes in application demand.
+
+---
+
+### Why Request Monitoring Matters
+
+Application traffic monitoring can help identify:
+
+- Changes in application demand.
+- Periods of increased request activity.
+- Periods of reduced application usage.
+- Potential traffic spikes.
+- Workload growth patterns.
+- Capacity planning requirements.
+- Unexpected request behavior.
+
+The captured CloudWatch graph shows observable request activity during the selected monitoring period.
+
+Several changes in the request metric are visible, indicating variations in application traffic during the demonstration.
+
+However, the captured graph does not establish the exact number of application users, total unique visitors, or maximum supported application throughput.
+
+These measurements would require additional traffic analysis and controlled workload testing.
+
+---
+
+### Request Monitoring and Auto Scaling
+
+Application request metrics can also support future Auto Scaling strategies.
+
+For example, an Auto Scaling target tracking policy can use:
+
+`ALBRequestCountPerTarget`
+
+This predefined metric provides a request-based scaling mechanism for application instances behind an Application Load Balancer.
+
+As application demand increases, an appropriate scaling policy can increase the desired compute capacity within the configured Auto Scaling limits.
+
+When demand decreases, the infrastructure can reduce capacity according to its scaling configuration.
+
+For SecureTrack, the configured Auto Scaling boundaries were:
+
+| Capacity Parameter | Configuration |
+| --- | --- |
+| Minimum Capacity | 2 Instances |
+| Desired Capacity | 2 Instances |
+| Maximum Capacity | 4 Instances |
+
+The CloudWatch monitoring implementation establishes a foundation for future metric-driven scaling policies.
+
+The captured evidence confirms metric availability and Auto Scaling capacity configuration, rather than a completed traffic-driven scaling test.
+
+---
+
+## 5️⃣ Step 5 - Application Response Time Monitoring
+
+### Understanding TargetResponseTime
+
+Another important Application Load Balancer metric explored during this phase was:
+
+`TargetResponseTime`
+
+This metric measures the elapsed time between the Load Balancer sending a request to a target and the target beginning to send its response headers.
+
+It provides useful insight into backend application responsiveness.
+
+Response time monitoring is particularly important because an application can remain available while its performance gradually deteriorates.
+
+---
+
+### Application Response Time Dependencies
+
+Application response time can be influenced by multiple infrastructure and application components.
+
+```text
+Incoming HTTP Request
+          |
+          v
+Application Load Balancer
+          |
+          v
+EC2 Application Instance
+          |
+          v
+Python / Flask Processing
+          |
+          v
+Database or Supporting Services
+          |
+          v
+Application Response
+          |
+          v
+Application Load Balancer
+          |
+          v
+End User
+```
+
+Potential response time dependencies include:
+
+- Application processing logic.
+- CPU availability.
+- Memory availability.
+- Python application worker configuration.
+- Database query performance.
+- Database connection management.
+- Network communication.
+- External service dependencies.
+- Concurrent application workload.
+
+Monitoring response time therefore provides an additional perspective beyond infrastructure availability.
+
+---
+
+### Observed Application Response Behavior
+
+The captured CloudWatch graph shows low visible response time values during the selected demonstration window.
+
+The application was processing requests without an obvious sustained increase in the displayed response time series.
+
+However, the graph combines multiple metrics with different measurement units.
+
+Consequently, the screenshot alone is not sufficient to establish an exact average latency, maximum latency, or percentile-based application performance result.
+
+For a more comprehensive performance evaluation, I would introduce dedicated response time graphs and analyze the appropriate CloudWatch statistics.
+
+---
+
+### Future Latency Monitoring Strategy
+
+| Statistic | Purpose |
+| --- | --- |
+| Average | Observe Typical Response Time |
+| Maximum | Identify the Highest Observed Response Time |
+| p50 | Evaluate Median Response Time |
+| p95 | Analyze Higher-Latency Requests |
+| p99 | Identify Tail-Latency Behavior |
+
+Percentile-based response time monitoring can provide a more representative understanding of application performance than averages alone.
+
+For example, a low average response time can conceal a smaller number of significantly slower requests.
+
+A future production-oriented SecureTrack deployment would therefore benefit from dedicated latency monitoring and defined application performance objectives.
+
+---
+
+## 6️⃣ Step 6 - Monitoring Successful HTTP Responses
+
+### Understanding HTTPCode_Target_2XX_Count
+
+The third Application Load Balancer metric explored during this phase was:
+
+`HTTPCode_Target_2XX_Count`
+
+This metric tracks HTTP 2xx response codes generated by registered application targets.
+
+Successful HTTP responses provide an important operational indicator that application requests are reaching backend targets and receiving successful responses.
+
+---
+
+### Understanding HTTP Response Categories
+
+| HTTP Status Category | Meaning | Example |
+| --- | --- | --- |
+| 2xx | Successful Response | 200 OK |
+| 3xx | Redirection | 301 Moved Permanently |
+| 4xx | Client-Side Error | 404 Not Found |
+| 5xx | Server-Side Error | 500 Internal Server Error |
+
+During Phase 5, the Flask application logs demonstrated successful HTTP 200 responses after the initial health check troubleshooting.
+
+[View the Successful Flask HTTP Responses](./screenshots/phase5-load-balancing/flask-running-health-checks.png)
+
+The CloudWatch metric provides an additional monitoring perspective by exposing successful target responses observed through the Application Load Balancer.
+
+---
+
+### Successful Application Response Monitoring
+
+The selected CloudWatch graph contains observations for successful target-generated HTTP 2xx responses.
+
+This is consistent with the previously validated functional application delivery architecture.
+
+The monitoring results provide evidence that:
+
+- The Application Load Balancer was observing application request activity.
+- Registered backend targets were generating successful HTTP responses.
+- Target response time metrics were available for analysis.
+- Application delivery behavior could be monitored over time.
+
+These observations complement the previously established application health validation.
+
+However, successful HTTP 2xx responses alone do not demonstrate that every application feature operated correctly or that all requests succeeded throughout the observation period.
+
+A complete application reliability analysis would also require error metrics and application-level validation.
+
+---
+
+### Future HTTP Error Monitoring
+
+A more comprehensive monitoring configuration should include:
+
+| CloudWatch Metric | Operational Purpose |
+| --- | --- |
+| HTTPCode_Target_2XX_Count | Monitor Successful Application Responses |
+| HTTPCode_Target_4XX_Count | Monitor Client Errors Returned by Targets |
+| HTTPCode_Target_5XX_Count | Monitor Application Server Errors |
+| HTTPCode_ELB_4XX_Count | Monitor Client Errors Generated by the ALB |
+| HTTPCode_ELB_5XX_Count | Monitor Server-Side Errors Generated by the ALB |
+| HealthyHostCount | Monitor Healthy Application Targets |
+| UnHealthyHostCount | Monitor Unhealthy Application Targets |
+| TargetConnectionErrorCount | Identify Backend Connection Failures |
+
+Analyzing these metrics together would provide stronger visibility into application availability and operational reliability.
+
+It would also help distinguish application-generated errors from infrastructure-level errors.
+
+---
+
+## 7️⃣ Step 7 - Establishing a Monitoring and Troubleshooting Strategy
+
+### Correlating Infrastructure and Application Metrics
+
+One of the most important lessons during this phase was that individual monitoring metrics should not be interpreted independently.
+
+Cloud infrastructure behavior is influenced by multiple interconnected components.
+
+For example, an increase in application response time may be caused by:
+
+- High CPU utilization.
+- Insufficient memory.
+- Database performance limitations.
+- Network communication issues.
+- Application process failures.
+- Increased application demand.
+- Inefficient application logic.
+
+A structured monitoring strategy therefore requires correlation between infrastructure, application delivery, and database metrics.
+
+---
+
+### Operational Troubleshooting Scenarios
+
+| Observed Condition | Potential Investigation Area |
+| --- | --- |
+| High CPU and Increasing Response Time | Compute Capacity |
+| Low CPU and Increasing Response Time | Database or Application Dependencies |
+| Increasing Requests and Stable Response Time | Application Capacity Appears Sufficient During Observation |
+| Increasing Target 5xx Responses | Backend Application Errors |
+| Increasing ELB 5xx Responses | Load Balancer or Backend Connectivity Issues |
+| Increasing Unhealthy Target Count | Application Process or Network Configuration |
+| High Database CPU Utilization | Database Workload and Query Performance |
+| Increasing Database Connections | Connection Management and Database Capacity |
+
+These scenarios represent an operational investigation framework.
+
+They are not presented as additional incidents observed during the SecureTrack deployment.
+
+The objective is to establish a structured methodology for diagnosing future infrastructure and application performance issues.
+
+---
+
+### Monitoring Architecture Evolution
+
+```text
+Infrastructure Event
+         |
+         v
+CloudWatch Metric Observation
+         |
+         v
+Operational Pattern Identified
+         |
+         v
+Metric Correlation
+         |
+         v
+Infrastructure Investigation
+         |
+         v
+Application or Resource Diagnosis
+         |
+         v
+Corrective Action
+         |
+         v
+Post-Resolution Validation
+```
+
+This approach extends the troubleshooting methodology previously applied during the Application Load Balancer health check incident.
+
+Rather than making infrastructure changes without sufficient information, monitoring provides evidence that can support more informed operational decisions.
+
+---
+
+## 8️⃣ Step 8 - Future CloudWatch Alarms and Operational Dashboards
+
+### Moving from Manual Monitoring to Proactive Monitoring
+
+The initial SecureTrack implementation focused on exploring CloudWatch metrics and understanding infrastructure behavior.
+
+However, manually inspecting monitoring graphs is not sufficient for maintaining a production-oriented environment.
+
+Infrastructure operators need mechanisms that can identify abnormal behavior and notify the appropriate administrators.
+
+Amazon CloudWatch Alarms provides a foundation for threshold-based operational monitoring.
+
+---
+
+### Proposed CloudWatch Alarm Configuration
+
+The following alarm configuration represents a potential future monitoring baseline for SecureTrack.
+
+| Monitored Metric | Illustrative Alarm Condition | Operational Purpose |
+| --- | --- | --- |
+| CPUUtilization | Above 70% for 15 Minutes | Identify Sustained Compute Demand |
+| UnHealthyHostCount | At Least 1 for 5 Minutes | Identify Unhealthy Application Targets |
+| HealthyHostCount | Below 2 for 5 Minutes | Identify Reduced Application Redundancy |
+| TargetResponseTime | p95 Above 1 Second for 5 Minutes | Identify Application Latency Issues |
+| Target HTTP 5xx Rate | Above 5% with Sufficient Request Volume | Identify Application Errors |
+| ELB HTTP 5xx Count | Above 0 During Repeated Evaluation Periods | Investigate Load Balancer Errors |
+| RDS CPUUtilization | Above 80% for 15 Minutes | Identify Database Processing Pressure |
+| RDS FreeStorageSpace | Below 20% of Allocated Storage | Identify Storage Capacity Risk |
+
+These thresholds are illustrative starting points.
+
+Actual production alarm thresholds should be selected according to workload characteristics, historical metrics, operational requirements, and defined service objectives.
+
+Percentage-based error rates and storage thresholds may require CloudWatch metric math or custom metrics.
+
+The available CloudWatch screenshots show metric exploration without associated alarms.
+
+Therefore, these configurations are documented as future improvements rather than completed implementation milestones.
+
+---
+
+### Proposed Notification Architecture
+
+```text
+AWS Infrastructure
+         |
+         v
+Amazon CloudWatch Metrics
+         |
+         v
+CloudWatch Alarm
+         |
+         v
+Threshold Condition Detected
+         |
+         v
+Amazon SNS
+         |
+         v
+Operational Notification
+         |
+         v
+Infrastructure Administrator
+         |
+         v
+Incident Investigation
+```
+
+This proposed architecture would allow infrastructure operators to receive notifications when predefined operational conditions are detected.
+
+It would reduce dependency on continuous manual monitoring and establish a foundation for proactive infrastructure management.
+
+---
+
+### Proposed CloudWatch Dashboard
+
+A future centralized SecureTrack operational dashboard could include:
+
+- EC2 CPU utilization.
+- EC2 CPU credit balance.
+- EC2 memory utilization through the CloudWatch Agent.
+- Application request activity.
+- Average and percentile-based response times.
+- Successful HTTP responses.
+- Application and Load Balancer HTTP errors.
+- Healthy and unhealthy application targets.
+- Auto Scaling Group desired capacity.
+- Auto Scaling Group in-service instance count.
+- Amazon RDS CPU utilization.
+- Amazon RDS database connections.
+- Amazon RDS available storage.
+
+A centralized dashboard would provide a consolidated operational view of the SecureTrack infrastructure.
+
+This would be particularly valuable as the project evolves toward automated infrastructure deployment and more comprehensive application monitoring.
+
+---
+
+## 9️⃣ Step 9 - AWS Cost Management and Financial Visibility
+
+### Understanding the Financial Impact of Cloud Infrastructure
+
+After exploring the operational behavior of the SecureTrack infrastructure, I turned my attention to its financial impact.
+
+Cloud infrastructure engineering requires more than selecting services and establishing technical functionality.
+
+Every architectural decision can introduce financial consequences.
+
+For SecureTrack, the infrastructure included multiple potentially billable AWS resources:
+
+- Amazon EC2 instances.
+- Amazon EBS volumes.
+- Amazon EBS snapshots.
+- Custom Amazon Machine Images.
+- Application Load Balancers.
+- NAT Gateway infrastructure.
+- Public IPv4 addresses.
+- Amazon RDS PostgreSQL.
+- AWS Secrets Manager.
+- CloudWatch monitoring and logging.
+
+Although individual resources may appear relatively inexpensive, their combined expenditure can increase over time.
+
+This is particularly important in temporary development and demonstration environments where infrastructure may remain provisioned after testing has been completed.
+
+---
+
+### Understanding the Cloud Financial Management Approach
+
+Cloud financial management involves several complementary activities.
+
+| Financial Management Area | Purpose |
+| --- | --- |
+| Cost Visibility | Understand Resource Expenditure |
+| Cost Allocation | Associate Expenditure with Projects or Environments |
+| Cost Anomaly Detection | Identify Unexpected Spending Patterns |
+| Budget Management | Establish Financial Thresholds and Notifications |
+| Resource Optimization | Reduce Unnecessary Resource Consumption |
+| Rightsizing | Align Resource Capacity with Actual Requirements |
+| Resource Lifecycle Management | Remove Infrastructure That Is No Longer Required |
+
+During SecureTrack, I focused on understanding unexpected expenditure through AWS Cost Anomaly Detection and identifying resource lifecycle optimization opportunities.
+
+---
+
+## 🔟 Step 10 - AWS Cost Anomaly Detection Analysis
+
+### Investigating Unexpected Infrastructure Expenditure
+
+To better understand AWS resource consumption, I explored AWS Cost Anomaly Detection.
+
+AWS Cost Anomaly Detection helps identify unusual changes in cloud expenditure relative to expected spending patterns.
+
+Rather than relying exclusively on fixed financial thresholds, anomaly detection can identify spending behavior that differs from established cost patterns.
+
+This provides an additional financial monitoring mechanism for cloud infrastructure operators.
+
+---
+
+### Recorded Cost Anomaly Detection Results
+
+During the implementation, the financial report provided the following observations.
+
+| Financial Indicator | Recorded Value |
+| --- | --- |
+| Cost Anomalies Detected During the Reported Month | 4 |
+| Total Reported Anomaly Impact | $2.94 USD |
+| Reported Total Spend | $3.30 USD |
+| Largest Identified Anomaly Contributor | Amazon EBS |
+
+These figures were recorded during the original project cost analysis.
+
+They represent the reported financial observations rather than a projected monthly operating cost for the complete SecureTrack architecture.
+
+The original billing screenshots are not included in the current repository documentation.
+
+---
+
+### Cost Anomaly Breakdown by AWS Service
+
+| AWS Service | Reported Anomaly Impact | Share of Total Impact |
+| --- | ---: | ---: |
+| Amazon Elastic Block Store (EBS) | $2.48 | 84.35% |
+| Amazon Virtual Private Cloud (VPC) | $0.27 | 9.18% |
+| Amazon Relational Database Service (RDS) | $0.17 | 5.78% |
+| AWS Secrets Manager | $0.02 | 0.68% |
+| **Total** | **$2.94** | **Approximately 100%** |
+
+An additional Amazon EBS anomaly of $0.08 was also observed in the historical anomaly information.
+
+This historical observation is documented separately because its relationship to the reported $2.94 aggregate was not independently established.
+
+It is therefore not added again to the total anomaly impact.
+
+---
+
+### Financial Impact Distribution
+
+```text
+Amazon EBS           $2.48  |█████████████████████████| 84.35%
+Amazon VPC           $0.27  |███                      |  9.18%
+Amazon RDS           $0.17  |██                       |  5.78%
+AWS Secrets Manager  $0.02  |▏                        |  0.68%
+
+Total Anomaly Impact: $2.94 USD
+```
+
+The financial breakdown identifies Amazon EBS as the largest contributor to the reported anomaly impact.
+
+This was an important observation because the financial impact associated with storage resources was significantly greater than that associated with the other identified services.
+
+---
+
+### Understanding Anomaly Impact vs. Total Expenditure
+
+An important distinction in AWS financial management is that anomaly impact and total expenditure do not represent the same financial measurement.
+
+| Financial Measurement | Meaning |
+| --- | --- |
+| Total Spend | Reported Expenditure Within the Relevant Reporting Scope |
+| Expected Spend | Estimated Expenditure Based on Expected Cost Patterns |
+| Anomaly Impact | Unexpected Expenditure Associated with an Identified Anomaly |
+| Service-Level Impact | Reported Financial Contribution of an Individual Service |
+
+The reported $2.94 anomaly impact should not be interpreted as the complete infrastructure cost.
+
+Similarly, the reported $3.30 total spend should not be presented as the expected cost of operating the complete SecureTrack architecture for an entire month.
+
+A comprehensive monthly infrastructure estimate would require resource-specific pricing, running durations, storage consumption, deployment configuration, and workload assumptions.
+
+---
+
+## 1️⃣1️⃣ Step 11 - Investigating Persistent Infrastructure Costs
+
+### The Hidden Cost of Cloud Resources
+
+One of the most valuable lessons from the financial analysis was that AWS expenditure is not limited to running EC2 instances.
+
+Cloud infrastructure consists of multiple independently managed resources.
+
+Stopping or terminating one resource does not necessarily remove every associated resource.
+
+For example, terminating an EC2 instance does not automatically guarantee the removal of all associated EBS volumes, custom AMIs, and snapshots.
+
+This distinction becomes particularly important when creating reusable infrastructure components.
+
+During Phase 6, I created a custom Amazon Machine Image named:
+
+`securetrack-app-ami`
+
+The AMI references an underlying EBS snapshot.
+
+[View the SecureTrack Custom AMI](./screenshots/phase6-auto-scaling/ami-created.png)
+
+Even when the application instances are no longer required, retained storage resources may continue generating expenditure.
+
+---
+
+### Amazon EBS Cost Considerations
+
+Amazon Elastic Block Store can generate charges through several resource types.
+
+| EBS Resource | Potential Cost Behavior |
+| --- | --- |
+| Attached EBS Volume | Storage Charges While Provisioned |
+| Unattached EBS Volume | Storage Charges May Continue |
+| EBS Snapshot | Snapshot Storage Charges |
+| Custom EBS-Backed AMI | Associated Snapshot Storage Charges |
+| Provisioned Additional IOPS | Additional Charges Where Applicable |
+| Provisioned Additional Throughput | Additional Charges Where Applicable |
+
+The identified Amazon EBS anomaly reinforced the importance of reviewing storage resources independently of EC2 instance running status.
+
+However, the anomaly report alone does not establish which specific EBS volume or snapshot caused the financial anomaly.
+
+Resource-level investigation would be required to determine the exact source.
+
+---
+
+### Amazon VPC Cost Considerations
+
+Although creating a VPC and its basic network segmentation does not independently represent the complete network expenditure, supporting network services can generate charges.
+
+For SecureTrack, these considerations include:
+
+- NAT Gateway running time.
+- NAT Gateway data processing.
+- Public IPv4 address usage.
+- Applicable data transfer.
+- VPC endpoints if introduced in future implementations.
+
+During Phase 1, I selected a single NAT Gateway to provide outbound connectivity for the private application subnets.
+
+This decision reduced the number of NAT Gateway resources required for the initial demonstration environment.
+
+However, it also introduced a shared outbound connectivity dependency across the application Availability Zones.
+
+This demonstrates the relationship between infrastructure resilience and financial optimization.
+
+---
+
+### Amazon RDS Cost Considerations
+
+Amazon RDS introduces independent database infrastructure expenditure.
+
+Potential database costs include:
+
+- Database instance running time.
+- Provisioned database storage.
+- Backup and snapshot storage.
+- Additional performance-related charges where applicable.
+- Multi-AZ deployment resources when enabled.
+- Applicable data transfer.
+
+The SecureTrack database instance was created using the following instance class:
+
+`db.m7g.large`
+
+[View the Amazon RDS PostgreSQL Configuration](./screenshots/phase3-database/rds-instance.png)
+
+While this configuration supported the database deployment, a production-oriented rightsizing decision should be based on measured database requirements.
+
+For a low-traffic demonstration environment, evaluating a smaller database instance class may provide an opportunity for cost reduction.
+
+Such a decision would require consideration of database memory requirements, CPU utilization, connection activity, storage performance, and availability requirements.
+
+---
+
+### AWS Secrets Manager Cost Considerations
+
+AWS Secrets Manager provides centralized sensitive credential storage.
+
+Although the financial impact observed during SecureTrack was relatively small, stored secrets can continue generating charges independently of application instance availability.
+
+Relevant expenditure may include:
+
+- Stored secrets.
+- API requests.
+- Supporting encryption services where applicable.
+- Secret rotation infrastructure where configured.
+
+Removing application servers does not automatically remove the secrets associated with those servers.
+
+Effective cloud resource management therefore requires reviewing secret lifecycle requirements separately from compute lifecycle requirements.
+
+---
+
+## 1️⃣2️⃣ Step 12 - Infrastructure Cleanup and Resource Lifecycle Management
+
+### Closing the Cloud Infrastructure Lifecycle
+
+Temporary cloud environments can continue generating expenditure after development, validation, or documentation activities have been completed.
+
+This reinforced the importance of defining a resource cleanup strategy for SecureTrack.
+
+The cleanup review focused on identifying resources that could remain billable after the application demonstration.
+
+Rather than treating infrastructure cleanup as a simple EC2 termination operation, I considered the complete architecture and the dependencies between its resources.
+
+---
+
+### Recommended Infrastructure Cleanup Sequence
+
+```text
+Preserve Required Application Data
+                  |
+                  v
+Preserve Source Code and Documentation
+                  |
+                  v
+Review Backup and Snapshot Requirements
+                  |
+                  v
+Disable or Remove Auto Scaling Capacity
+                  |
+                  v
+Terminate Unnecessary EC2 Instances
+                  |
+                  v
+Remove Unnecessary Load Balancer Resources
+                  |
+                  v
+Remove Unnecessary Database Infrastructure
+                  |
+                  v
+Review Custom AMIs and EBS Snapshots
+                  |
+                  v
+Remove Unattached EBS Volumes
+                  |
+                  v
+Remove Unnecessary NAT Gateway Resources
+                  |
+                  v
+Release Unnecessary Public IPv4 Resources
+                  |
+                  v
+Review Secrets and Monitoring Resources
+                  |
+                  v
+Remove Remaining Unnecessary Network Resources
+                  |
+                  v
+Verify Subsequent AWS Expenditure
+```
+
+The exact cleanup process depends on resource dependencies, data retention requirements, and whether the infrastructure must remain available for future demonstrations.
+
+Required data and backups must be preserved before destructive resource operations are performed.
+
+---
+
+### Resource Cleanup Checklist
+
+| AWS Resource | Cleanup or Lifecycle Consideration |
+| --- | --- |
+| Auto Scaling Group | Reduce or Remove Capacity to Prevent Unwanted Replacement Instances |
+| EC2 Instances | Terminate Instances No Longer Required |
+| Target Group | Deregister Targets and Remove Unnecessary Configuration |
+| Application Load Balancer | Remove Unused Load Balancer Resources |
+| Launch Template | Remove Obsolete Configurations After Dependencies Are Removed |
+| Custom AMI | Deregister Unnecessary Machine Images |
+| EBS Snapshots | Delete Unnecessary Snapshots After Checking Dependencies |
+| EBS Volumes | Remove Unattached Volumes That Are No Longer Required |
+| Amazon RDS | Preserve Required Data Before Deleting Unnecessary Database Instances |
+| RDS Snapshots | Review Backup Retention Requirements |
+| NAT Gateway | Remove Unnecessary NAT Resources |
+| Elastic IP Addresses | Release Addresses That Are No Longer Required |
+| AWS Secrets Manager | Review and Remove Secrets That Are No Longer Needed |
+| CloudWatch Logs | Review Log Retention and Storage Requirements |
+| VPC Resources | Remove Remaining Unnecessary Network Infrastructure |
+
+This checklist documents the resource lifecycle considerations established during the project.
+
+It is not intended to claim that every listed deletion operation was independently captured or verified.
+
+---
+
+### Why Auto Scaling Must Be Considered During Cleanup
+
+An important operational consideration is that terminating an EC2 instance managed by an Auto Scaling Group may not reduce the infrastructure's desired capacity.
+
+The Auto Scaling Group can interpret the termination as a capacity reduction and provision a replacement instance.
+
+```text
+Managed EC2 Instance Terminated
+                 |
+                 v
+Auto Scaling Detects Reduced Capacity
+                 |
+                 v
+Desired Capacity Has Not Changed
+                 |
+                 v
+Replacement Instance Provisioned
+                 |
+                 v
+Compute Expenditure Continues
+```
+
+Consequently, removing a temporary Auto Scaling environment requires reviewing the group's capacity configuration or deleting the group when appropriate.
+
+This demonstrates the importance of understanding automated infrastructure behavior before performing resource cleanup.
+
+---
+
+### Post-Cleanup Financial Verification
+
+Infrastructure cleanup should be followed by financial verification.
+
+A complete verification process would include:
+
+- Reviewing remaining running EC2 instances.
+- Reviewing unattached EBS volumes.
+- Reviewing retained EBS snapshots.
+- Reviewing custom AMIs.
+- Reviewing active NAT Gateways.
+- Reviewing public IPv4 resources.
+- Reviewing active Amazon RDS instances.
+- Reviewing retained database backups.
+- Reviewing AWS Secrets Manager resources.
+- Reviewing subsequent AWS billing data.
+
+AWS billing information may not reflect resource changes immediately.
+
+Financial verification should therefore account for billing data availability and reporting delays.
+
+The objective is to ensure that infrastructure expenditure is consistent with the remaining operational requirements.
+
+---
+
+## 💰 FinOps and Future Cost Optimization Strategy
+
+### Balancing Cost, Availability, and Performance
+
+Cloud financial optimization does not simply mean selecting the least expensive infrastructure configuration.
+
+It requires balancing multiple architectural requirements:
+
+- Application performance.
+- Infrastructure reliability.
+- Security.
+- Operational maintainability.
+- Scalability.
+- Data protection.
+- Financial sustainability.
+
+The SecureTrack architecture introduced several decisions that demonstrate these trade-offs.
+
+---
+
+### Architecture Cost Optimization Opportunities
+
+| Infrastructure Component | Existing Implementation | Potential Optimization |
+| --- | --- | --- |
+| EC2 Compute | t3.micro | Evaluate Rightsizing Using Actual Workload Metrics |
+| Auto Scaling | Minimum 2, Maximum 4 | Introduce Workload-Based Scaling Policies |
+| Original EC2 Instance | Retained During Scaling Validation | Remove After Managed Instances Are Fully Validated |
+| Amazon RDS | db.m7g.large | Evaluate Smaller Instance Classes Based on Database Demand |
+| NAT Gateway | Single NAT Gateway | Evaluate VPC Endpoints and Resilience Requirements |
+| EBS Storage | gp3-Based Application Image | Remove Unnecessary Volumes and Snapshots |
+| Custom AMIs | Reusable Application Image | Establish Image Retention Policies |
+| Application Load Balancer | Internet-Facing Multi-AZ ALB | Remove When Demonstration Infrastructure Is Not Required |
+| Secrets Manager | Centralized Database Secret | Remove Obsolete Secrets and Evaluate API Usage |
+| CloudWatch | Native AWS Metrics | Configure Appropriate Log Retention and Alarm Coverage |
+| Infrastructure Provisioning | Manual AWS Console Deployment | Introduce Terraform-Based Lifecycle Management |
+
+These optimization opportunities represent architectural improvements identified during the implementation.
+
+They should be evaluated against the operational requirements of the intended environment.
+
+---
+
+### Proposed Resource Tagging Strategy
+
+Resource tagging is another important component of cloud financial management.
+
+A consistent tagging strategy would make it easier to identify SecureTrack resources and associate expenditure with the appropriate project or environment.
+
+| Tag Key | Proposed Value |
+| --- | --- |
+| Project | SecureTrack |
+| Environment | Development |
+| Application | SecureTrack |
+| ManagedBy | Manual |
+| Owner | Cloud Engineering |
+| CostCenter | Portfolio |
+| Component | Networking / Compute / Database / Monitoring |
+
+When transitioning the infrastructure to Terraform, the `ManagedBy` tag could be updated accordingly.
+
+A consistent tagging strategy would support:
+
+- Resource identification.
+- Cost allocation.
+- Infrastructure ownership.
+- Environment separation.
+- Automated resource management.
+- Operational accountability.
+- Infrastructure cleanup.
+
+This represents a proposed enhancement rather than a fully verified tagging implementation across all deployed resources.
+
+---
+
+### Proposed AWS Budget Configuration
+
+To complement cost anomaly detection, a future SecureTrack deployment could introduce AWS Budgets.
+
+For example, a temporary demonstration environment could use an illustrative monthly budget of $20.
+
+| Budget Notification | Threshold | Example Amount |
+| --- | ---: | ---: |
+| Early Spending Notification | 50% | $10 |
+| Increased Spending Warning | 80% | $16 |
+| Budget Threshold Notification | 100% | $20 |
+
+This illustrative budget is intended to demonstrate financial monitoring configuration.
+
+It is not a monthly cost estimate for operating the complete SecureTrack architecture continuously.
+
+Actual budget thresholds should be established after evaluating the selected infrastructure configuration and its expected running duration.
+
+AWS Budgets can provide spending notifications, but a budget notification alone does not automatically stop all AWS resource expenditure.
+
+Additional actions or resource lifecycle automation would be required.
+
+---
+
+### Cost Anomaly Detection vs. AWS Budgets
+
+| Capability | Cost Anomaly Detection | AWS Budgets |
+| --- | --- | --- |
+| Identify Unexpected Spending Patterns | Yes | Not Its Primary Purpose |
+| Monitor Defined Spending Thresholds | Through Anomaly Impact Configuration | Yes |
+| Evaluate Spending Against Expected Patterns | Yes | Different Budget-Based Approach |
+| Support Financial Notifications | Yes | Yes |
+| Support Proactive Cost Awareness | Yes | Yes |
+
+Both services provide complementary financial management capabilities.
+
+Cost Anomaly Detection helps identify unusual expenditure, while AWS Budgets helps monitor spending against defined financial expectations.
+
+Combining these capabilities would improve the financial governance of future SecureTrack environments.
+
+---
+
+## 📊 Phase 7 - Operational Validation Summary
+
+| Validation Area | Result |
+| --- | --- |
+| Amazon CloudWatch Exploration | Successful |
+| EC2 CPU Utilization Monitoring | Successful |
+| CPUUtilization Metric | Observed |
+| Approximate Highest Visible CPU Utilization | 1.79% |
+| Application Load Balancer Monitoring | Successful |
+| RequestCount Metric | Observed |
+| TargetResponseTime Metric | Observed |
+| HTTPCode_Target_2XX_Count Metric | Observed |
+| Application Request Activity | Observed |
+| Successful HTTP Responses | Observed |
+| Target Response Time Metrics | Available |
+| AWS Cost Anomaly Detection Analysis | Performed |
+| Reported Cost Anomalies | 4 |
+| Reported Anomaly Impact | $2.94 USD |
+| Reported Total Spend | $3.30 USD |
+| Largest Reported Anomaly Contributor | Amazon EBS |
+| Resource Lifecycle Analysis | Performed |
+| Infrastructure Cleanup Strategy | Established |
+| CloudWatch Alarms | Future Enhancement |
+| Centralized Operational Dashboard | Future Enhancement |
+| Automated Cost Management | Future Enhancement |
+| Documentation Screenshots | 2 |
+
+These results demonstrate that the SecureTrack implementation progressed beyond infrastructure deployment and included operational monitoring and financial analysis.
+
+---
+
+## 🧠 Key Monitoring and Cost Management Lessons
+
+### 1. Infrastructure Deployment Is Only the Beginning
+
+Successfully provisioning AWS resources does not complete the infrastructure engineering lifecycle.
+
+Cloud infrastructure must also be monitored, maintained, optimized, and eventually decommissioned when no longer required.
+
+---
+
+### 2. Resource Availability and Resource Performance Are Different
+
+A running EC2 instance or healthy application target does not necessarily establish that an application is performing optimally.
+
+Performance metrics provide additional insight into how infrastructure behaves under observed workload conditions.
+
+---
+
+### 3. Multiple Metrics Provide Stronger Operational Visibility
+
+CPU utilization alone does not explain application behavior.
+
+Combining compute metrics, application request activity, response times, and HTTP response codes provides a stronger foundation for infrastructure troubleshooting.
+
+---
+
+### 4. Low CPU Utilization Does Not Automatically Justify Rightsizing
+
+The observed CPU utilization was relatively low during the SecureTrack demonstration.
+
+However, infrastructure rightsizing must also consider memory consumption, workload variability, network activity, database requirements, and availability objectives.
+
+---
+
+### 5. Successful HTTP Responses Are Useful Operational Indicators
+
+Application response codes provide visibility into application delivery behavior.
+
+However, successful HTTP responses should be evaluated together with error rates, response times, and application-specific functional monitoring.
+
+---
+
+### 6. Monitoring Establishes a Foundation for Automated Scaling
+
+CloudWatch metrics can support future demand-based Auto Scaling policies.
+
+Metric-driven capacity management requires an appropriate scaling strategy and controlled workload validation.
+
+---
+
+### 7. Cloud Infrastructure Can Generate Costs Without Active Application Usage
+
+A provisioned resource may continue generating expenditure even when an application receives little or no user traffic.
+
+Storage volumes, snapshots, NAT Gateways, database instances, Load Balancers, public IPv4 addresses, and stored secrets may generate charges independently of active application usage.
+
+---
+
+### 8. Terminating EC2 Instances Does Not Necessarily Eliminate All Costs
+
+Associated storage resources may remain after an instance is terminated.
+
+Auto Scaling may also provision replacement instances if its desired capacity remains unchanged.
+
+Cloud resource lifecycle management must therefore account for infrastructure dependencies.
+
+---
+
+### 9. Financial Monitoring Is an Engineering Responsibility
+
+Cloud financial management should not be treated exclusively as an administrative or accounting responsibility.
+
+Architectural decisions directly influence infrastructure expenditure.
+
+Understanding financial implications is therefore an important component of professional cloud engineering.
+
+---
+
+### 10. Cost Anomaly Detection and Budget Monitoring Are Complementary
+
+Unexpected expenditure and predefined budget thresholds represent different financial monitoring objectives.
+
+Combining cost anomaly analysis, budgets, tagging, and resource lifecycle management provides a stronger financial governance foundation.
+
+---
+
+### 11. Automation Improves Operational Consistency
+
+Manual resource provisioning and cleanup can introduce inconsistencies and unnecessary expenditure.
+
+Infrastructure as Code can provide a more reproducible mechanism for provisioning, updating, and removing infrastructure environments.
+
+---
+
+### 12. High Availability Must Be Balanced Against Cost
+
+Additional application instances, database redundancy, and resilient network services can improve infrastructure availability.
+
+However, these architectural decisions also influence operational expenditure.
+
+The appropriate balance depends on business requirements, application criticality, expected workload, and financial constraints.
+
+---
+
+## ✅ Phase 7 - Monitoring & Cost Management Outcomes
+
+At the end of this phase, I had successfully explored the operational and financial behavior of the SecureTrack AWS infrastructure.
+
+The implementation achieved the following milestones:
+
+- ✅ Successful exploration of Amazon CloudWatch monitoring.
+- ✅ Successful EC2 CPU utilization monitoring.
+- ✅ Analysis of compute resource utilization.
+- ✅ Successful Application Load Balancer metric exploration.
+- ✅ Monitoring of application request activity.
+- ✅ Monitoring of target response time.
+- ✅ Monitoring of successful HTTP responses.
+- ✅ Identification of future application error monitoring requirements.
+- ✅ Exploration of metric-driven Auto Scaling opportunities.
+- ✅ Successful analysis of AWS Cost Anomaly Detection information.
+- ✅ Identification of four reported cost anomalies.
+- ✅ Analysis of $2.94 in reported anomaly impact.
+- ✅ Identification of Amazon EBS as the largest reported anomaly contributor.
+- ✅ Identification of persistent infrastructure expenditure risks.
+- ✅ Establishment of resource lifecycle management considerations.
+- ✅ Establishment of an infrastructure cleanup strategy.
+- ✅ Identification of future infrastructure rightsizing opportunities.
+- ✅ Identification of future CloudWatch alarm requirements.
+- ✅ Establishment of a foundation for cloud financial governance.
+
+This phase completed the initial operational evaluation of the SecureTrack architecture.
+
+The project was no longer limited to infrastructure design, deployment, and scalability.
+
+It also incorporated monitoring, operational analysis, financial awareness, and infrastructure lifecycle management.
+
+---
+
+## ⭐ Skills Demonstrated in Phase 7
+
+- Amazon CloudWatch.
+- AWS Infrastructure Monitoring.
+- Cloud Infrastructure Observability Foundations.
+- EC2 Performance Monitoring.
+- CPU Utilization Analysis.
+- Application Load Balancer Monitoring.
+- Application Request Monitoring.
+- HTTP Response Code Analysis.
+- Application Response Time Analysis.
+- Infrastructure Metric Interpretation.
+- Cloud Infrastructure Troubleshooting.
+- Operational Performance Analysis.
+- Capacity Planning Foundations.
+- Metric-Driven Auto Scaling Design.
+- AWS Cost Management.
+- AWS Cost Anomaly Detection.
+- Cloud Financial Management.
+- FinOps Principles.
+- Infrastructure Cost Analysis.
+- Cloud Resource Optimization.
+- Infrastructure Rightsizing Considerations.
+- Amazon EBS Lifecycle Management.
+- Cloud Resource Lifecycle Management.
+- Infrastructure Cleanup Planning.
+- Cloud Financial Governance.
+- Operational Documentation.
+- AWS Architecture Trade-Off Analysis.
+
+---
+
+## 🔄 From Infrastructure Deployment to Cloud Operations
+
+The completion of Phase 7 represents the conclusion of the initial manual SecureTrack infrastructure implementation.
+
+Throughout the project, I progressed through the complete cloud engineering workflow:
+
+```text
+          ARCHITECTURE DESIGN
+                   |
+                   v
+          NETWORKING FOUNDATION
+                   |
+                   v
+          INFRASTRUCTURE SECURITY
+                   |
+                   v
+           DATABASE DEPLOYMENT
+                   |
+                   v
+          APPLICATION DEPLOYMENT
+                   |
+                   v
+              LOAD BALANCING
+                   |
+                   v
+          INFRASTRUCTURE TROUBLESHOOTING
+                   |
+                   v
+               AUTO SCALING
+                   |
+                   v
+           OPERATIONAL MONITORING
+                   |
+                   v
+          CLOUD FINANCIAL MANAGEMENT
+                   |
+                   v
+          RESOURCE LIFECYCLE MANAGEMENT
+                   |
+                   v
+          TECHNICAL DOCUMENTATION
+```
+
+This project demonstrates how individual AWS services can be integrated into a functional cloud application infrastructure.
+
+More importantly, it demonstrates the engineering process required to move from architectural design to practical implementation, troubleshooting, scalability, monitoring, and financial analysis.
+
+The next evolution of SecureTrack will focus on transforming the manually provisioned infrastructure into a reproducible and automated cloud environment.
+
+The planned enhancements include Infrastructure as Code using Terraform, CI/CD automation using GitHub Actions, production-oriented application hardening, enhanced observability, and automated infrastructure lifecycle management.
+
+The following sections summarize the major challenges encountered throughout the implementation, the solutions applied, the key technical achievements, and the future evolution of the SecureTrack project.
+
+---
