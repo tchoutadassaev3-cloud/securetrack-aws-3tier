@@ -1,5 +1,5 @@
 
-# SecureTrack — End-to-End AWS 3-Tier Architecture (Multi-AZ)
+# SecureTrack - End-to-End AWS 3-Tier Architecture (Multi-AZ)
 ## From Infrastructure Design to Highly Available, Secure and Scalable Application Deployment
 
 > Designing, deploying, securing, monitoring, and operating a highly available, scalable, and resilient application infrastructure on AWS across multiple Availability Zones.
